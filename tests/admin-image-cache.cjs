@@ -45,7 +45,7 @@ function fresh() {
       if (name === 'react-native') return { Platform: { OS: 'android' } };
       if (name === 'expo-file-system/legacy') return files;
       if (name === 'expo-crypto') return { CryptoDigestAlgorithm: { SHA256: 'SHA-256' }, digestStringAsync: async (_, value) => crypto.createHash('sha256').update(value).digest('hex') };
-      if (name === 'expo-constants') return { expoConfig: { extra: { apiBaseUrl: 'https://implosive-exchange-compacter.ngrok-free.dev/api' } } };
+      if (name === 'expo-constants') return { expoConfig: { extra: { apiBaseUrl: 'https://bs-store-backend-new.vercel.app/api' } } };
       if (name === './tokenStorage') return { tokenStorage: { get: async key => tokens.get(key) || null, set: async (key, value) => tokens.set(key, value), remove: async keys => keys.forEach(key => tokens.delete(key)) } };
       return load(path.resolve(path.dirname(file), name) + '.ts');
     };
@@ -54,7 +54,7 @@ function fresh() {
   }
   return { api: load(path.join(root, 'admin-app/src/api/client.ts')).api, cache: load(path.join(root, 'admin-app/src/services/imageCache.ts')) };
 }
-const receipt = 'https://implosive-exchange-compacter.ngrok-free.dev/api/payments/receipts/receipt-1';
+const receipt = 'https://bs-store-backend-new.vercel.app/api/payments/receipts/receipt-1';
 (async () => {
   let { api, cache } = fresh();
   const results = await Promise.all(Array.from({ length: 12 }, () => api.getReceiptImage(receipt)));

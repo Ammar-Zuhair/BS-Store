@@ -36,7 +36,7 @@ function load(file) {
     if (specifier === 'expo-file-system/legacy') return fileSystem;
     if (specifier === 'expo-image-picker') return {};
     if (specifier === 'react-native') return { Platform: platform };
-    if (specifier === 'expo-constants') return { expoConfig: { extra: { apiBaseUrl: 'https://implosive-exchange-compacter.ngrok-free.dev/api' } } };
+    if (specifier === 'expo-constants') return { expoConfig: { extra: { apiBaseUrl: 'https://bs-store-backend-new.vercel.app/api' } } };
     if (specifier === './tokenStorage') return { tokenStorage: {
       get: async key => tokens.get(key) || null, set: async (key, value) => tokens.set(key, value),
       remove: async keys => keys.forEach(key => tokens.delete(key)),
@@ -86,7 +86,7 @@ async function main() {
       const parsed = new URL(String(url));
       const target = parsed.hostname.endsWith('.r2.cloudflarestorage.com')
         ? `${server.url}/test/r2-object/${parsed.pathname.replace(/^\/test-bucket\//, '')}${parsed.search}`
-        : String(url).replace('https://implosive-exchange-compacter.ngrok-free.dev', server.url);
+        : String(url).replace('https://bs-store-backend-new.vercel.app', server.url);
       return nativeFetch(target, options);
     };
     const { paymentsApi, api } = load(path.join(root, 'customer-app/src/api/index.ts'));
@@ -123,7 +123,7 @@ async function main() {
 
     tokens.set('@bs_admin_access_token', 'expired-admin'); tokens.set('@bs_admin_refresh_token', 'admin-refresh');
     const adminClient = load(path.join(root, 'admin-app/src/api/client.ts')).api;
-    const receiptUrl = `https://implosive-exchange-compacter.ngrok-free.dev${upload.receiptUrl}`;
+    const receiptUrl = `https://bs-store-backend-new.vercel.app${upload.receiptUrl}`;
     const receiptData = await adminClient.getReceiptImage(receiptUrl);
     assert.deepEqual(Buffer.from(receiptData.split(',')[1], 'base64'), jpeg, 'admin renderer gets the image through authenticated fetch');
     const imageRequests = requests.filter(item => item.url.endsWith(`${upload.receiptUrl}/download-link`));
@@ -148,7 +148,7 @@ async function main() {
       const savedUrl = await uploadCatalogueImage({ uri: 'file:///catalogue.png', base64: source.toString('base64'), mimeType: 'image/png' }, folder);
       assert.match(savedUrl, new RegExp(`/api/images/${folder}/[a-f0-9]{32}\\.jpg$`));
       {
-        const redirect = await nativeFetch(savedUrl.replace('https://implosive-exchange-compacter.ngrok-free.dev', server.url), { redirect: 'manual' });
+        const redirect = await nativeFetch(savedUrl.replace('https://bs-store-backend-new.vercel.app', server.url), { redirect: 'manual' });
         assert.equal(redirect.status, 302);
         assert.match(redirect.headers.get('cache-control'), /max-age=300/);
         const direct = new URL(redirect.headers.get('location'));
@@ -201,7 +201,7 @@ async function main() {
     assert.match(metadata.storageKey, /^r2:private\/receipts\/[a-f0-9]{32}\.jpg$/);
     assert.equal(metadata.mimeType, 'image/jpeg'); assert.equal(metadata.width, 2200);
     assert.ok(metadata.fileSize < source.length / 2, 'older clients get conservative receipt compression on the server');
-    const compressedUrl = await adminClient.getReceiptImage(`https://implosive-exchange-compacter.ngrok-free.dev${compressed.receiptUrl}`);
+    const compressedUrl = await adminClient.getReceiptImage(`https://bs-store-backend-new.vercel.app${compressed.receiptUrl}`);
     assert.equal(Buffer.from(compressedUrl.split(',')[1], 'base64').length, metadata.fileSize, 'database records optimized file size');
     const originalPng = Buffer.from(await (await nativeFetch(`${server.url}/test/receipt-png-source`)).arrayBuffer());
     files.set('file:///digital-receipt.png', originalPng);
@@ -210,7 +210,7 @@ async function main() {
     assert.match(pngMetadata.storageKey, /^r2:private\/receipts\/[a-f0-9]{32}\.png$/);
     assert.equal(pngMetadata.mimeType, 'image/png'); assert.equal(pngMetadata.width, 360); assert.equal(pngMetadata.height, 720);
     assert.ok(pngMetadata.fileSize < originalPng.length, 'digital PNG receipt is compressed losslessly before private storage');
-    const displayedPng = await adminClient.getReceiptImage(`https://implosive-exchange-compacter.ngrok-free.dev${pngReceipt.receiptUrl}`);
+    const displayedPng = await adminClient.getReceiptImage(`https://bs-store-backend-new.vercel.app${pngReceipt.receiptUrl}`);
     assert.match(displayedPng, /^data:image\/png;base64,/);
     assert.equal(Buffer.from(displayedPng.split(',')[1], 'base64').length, pngMetadata.fileSize);
     await rawUpload(Buffer.from([255, 216, 255, 0, 1, 2, 3, 4]), 'corrupt.jpg', 'image/jpeg', 400);

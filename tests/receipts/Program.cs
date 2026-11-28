@@ -26,7 +26,7 @@ builder.WebHost.UseUrls("http://127.0.0.1:0");
 builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?>
 {
     ["Storage:LocalPath"] = root, ["STORAGE_PROVIDER"] = "r2",
-    ["R2_BUCKET_NAME"] = "test-private-bucket", ["APP_PUBLIC_URL"] = "https://implosive-exchange-compacter.ngrok-free.dev",
+    ["R2_BUCKET_NAME"] = "test-private-bucket", ["APP_PUBLIC_URL"] = "https://bs-store-backend-new.vercel.app",
     ["LEGACY_SUPABASE_STORAGE_URL"] = "https://storage.test", ["LEGACY_SUPABASE_STORAGE_KEY"] = "sb_publishable_test",
     ["LEGACY_SUPABASE_STORAGE_BUCKET"] = "Product Images"
 });

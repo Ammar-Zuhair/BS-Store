@@ -6,16 +6,18 @@
 - [إعداد Container والعامل المستمر](../backend/vercel.json).
 - [Dockerfile الخاص بـ Vercel](../backend/Dockerfile.vercel).
 
-ملف البيئة الخاص مولّد في `/workspace/backend/deployment/.env.vercel`، ومستثنى من Git وDocker ومن الملفات المرسلة عبر Vercel CLI. استورده في Production بعد تحديد رابط الإنتاج في `APP_PUBLIC_URL` و`App__BaseUrl` بدون `/api`.
+ملف البيئة الخاص مولّد في `/workspace/backend/deployment/.env.vercel`، ومستثنى من Git وDocker ومن الملفات المرسلة عبر Vercel CLI. استورده في Production؛ رابط الإنتاج في `APP_PUBLIC_URL` و`App__BaseUrl` هو `https://bs-store-backend-new.vercel.app` بدون `/api`.
 
-لم تُغيّر روابط التطبيقات ولم يُنشر تحديث Expo لهذا النقل؛ ينفذ ذلك بعد تزويدنا برابط الإنتاج والتحقق منه. رابط التطبيقات يحتوي `/api`، ويمكن إرساله عبر Expo Updates إلى runtimes المدعومة دون بناء أصلي جديد.
+عنوان API للتطبيقات الثلاثة هو `https://bs-store-backend-new.vercel.app/api`. جرى تحديث إعدادات المصدر وملفات البيئة المحلية وبيئات EAS production وpreview وdevelopment. تغيير الاتصال يصل عبر Expo Updates إلى runtimes المدعومة دون بناء أصلي جديد؛ لا تتغير إصدارات التطبيق أو إعدادات Native لهذا النقل.
+
+نجحت فحوص `/health` والفئات وحالة النظام، وأعاد `/api/auth/me` حالة 401 دون جلسة كما هو مطلوب. تطابقت معرّفات الفئات العامة مع السيرفر السابق. سجلات إصدارات النشر السابقة تحتفظ بالرابط الذي استُخدم وقت إصدارها. السيرفر والنفق السابقان يبقيان متاحين للنسخ التي لم تطبّق التحديث بعد.
 
 العامل المستمر مفعّل بنسخة واحدة من أول نشر إنتاجي للحفاظ على توزيع الطلبات والإشعارات والرسائل الجماعية والتنظيف. يمكن البدء بخطة Hobby ثم الترقية عند الحاجة. حصة الذاكرة تُستهلك طوال تشغيل العامل حتى مع صفر مستخدمين؛ الاستخدام ليس مرتبطاً بعدد المستخدمين وحده. عند التأكد من تشغيله على Vercel، نسّق إيقاف عمال السيرفر القديم مع إبقاء API القديم متاحاً للتطبيقات. تفاصيل الحصص وحد حجم الطلب ومراجع الصور القديمة موضحة في الدليل.
 
 لإنشاء حزمة ZIP خاصة تتضمن مصادر المشروع وإعدادات التشغيل الفعلية، أعد توليد تصدير البيئة ثم نفّذ:
 
 ```bash
-python3 backend/scripts/export-vercel-env.py
+python3 backend/scripts/export-vercel-env.py --public-url https://bs-store-backend-new.vercel.app
 python3 scripts/package-private-project.py
 ```
 

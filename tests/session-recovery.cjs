@@ -9,7 +9,14 @@ function load(file) {
     compilerOptions: { module: ts.ModuleKind.CommonJS, esModuleInterop: true, target: ts.ScriptTarget.ES2022 },
   }).outputText;
   const requireLocal = spec => {
-    if (spec === 'expo-constants') return { expoConfig: { extra: { apiBaseUrl: 'https://implosive-exchange-compacter.ngrok-free.dev/api' } } };
+    if (spec === 'expo-constants') return { expoConfig: { extra: { apiBaseUrl: 'https://bs-store-backend-new.vercel.app/api' } } };
+    // Image persistence has its own integration suite; keep session transport
+    // independent of native filesystem modules when loading the admin client.
+    if (spec.endsWith('/services/imageCache')) return {
+      clearPrivateImageCache: async () => {},
+      getCachedImage: async (_scope, _key, load) => load(),
+      imageResponseData: async () => { throw Error('Unexpected image request in session test'); },
+    };
     if (spec.endsWith('/tokenStorage')) return { tokenStorage: {
       get: async key => storage.get(key) || null, set: async (key, value) => storage.set(key, value),
       remove: async keys => keys.forEach(key => storage.delete(key)),
@@ -32,7 +39,10 @@ async function main() {
   const { api } = load(path.join(root, app, 'src/api/client.ts'));
   if (api.initSession) await api.initSession(); else await api.initToken();
   await api.setToken('expired-test'); await api.setRefreshToken('valid-refresh');
-  global.fetch = async url => Response.json({ message: 'temporarily unavailable' }, { status: url.endsWith('/auth/refresh') ? 503 : 401 });
+  global.fetch = async url => {
+    assert.equal(new URL(url).origin, 'https://bs-store-backend-new.vercel.app', 'requests and refreshes use the migrated API');
+    return Response.json({ message: 'temporarily unavailable' }, { status: url.endsWith('/auth/refresh') ? 503 : 401 });
+  };
   await assert.rejects(api.get('/private'), error => error.status === 503);
   assert.equal(api.getToken(), 'expired-test', app + ' keeps access token during transient refresh failure');
   assert.equal(storage.get(refreshKey), 'valid-refresh', app + ' keeps refresh token during transient failure');

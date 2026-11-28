@@ -2,9 +2,9 @@ import { fetchWithTimeout } from '../utils/requests';
 import Constants from 'expo-constants';
 import { tokenStorage } from './tokenStorage';
 
-const DEVELOPMENT_API_BASE_URL = 'https://implosive-exchange-compacter.ngrok-free.dev/api';
+const DEVELOPMENT_API_BASE_URL = 'https://bs-store-backend-new.vercel.app/api';
 // Keep in sync with approvedProductionApiHosts in app.config.js.
-const APPROVED_PRODUCTION_API_HOSTS = new Set(['implosive-exchange-compacter.ngrok-free.dev']);
+const APPROVED_PRODUCTION_API_HOSTS = new Set(['bs-store-backend-new.vercel.app']);
 const isPrivateOrInsecureApiUrl = (value: string) =>
   !/^https:\/\//i.test(value) ||
   /^https:\/\/(?:localhost|127(?:\.\d{1,3}){3}|10(?:\.\d{1,3}){3}|192\.168(?:\.\d{1,3}){2}|172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}|169\.254(?:\.\d{1,3}){2}|0\.\d{1,3}(?:\.\d{1,3}){2})(?::\d+)?(?:\/|$)|^https:\/\/[^/]+\.(?:local|internal)(?::\d+)?(?:\/|$)/i.test(value);

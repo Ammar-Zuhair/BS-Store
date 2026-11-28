@@ -32,7 +32,7 @@ function isDevelopmentTunnel(value) {
 }
 
 const approvedProductionApiHosts = new Set([
-  'implosive-exchange-compacter.ngrok-free.dev',
+  'bs-store-backend-new.vercel.app',
 ]);
 
 function isApprovedProductionApi(value) {

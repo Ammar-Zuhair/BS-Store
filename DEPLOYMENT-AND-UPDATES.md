@@ -2,6 +2,8 @@
 
 ## الوضع الحالي
 
+- عنوان API للتطبيقات الثلاثة هو `https://bs-store-backend-new.vercel.app/api`؛ إعدادات EAS production وpreview وdevelopment تستخدمه. دليل إعداد الخادم وملف البيئة الخاص في [تعليمات Vercel](docs/vercel-backend-ar.md).
+
 - لكل من تطبيق العميل والمدير والموصل مشروع Expo مستقل ومُعرّف مسبقاً في إعدادات التطبيق.
 - أُضيف `expo-updates` المتوافق مع Expo SDK 57 إلى التطبيقات الثلاثة. تُشتق قيمة `updates.url` من معرّف المشروع الموجود في الإعدادات؛ لا تضف معرّفاً جديداً يدوياً.
 - `runtimeVersion` يتبع `appVersion`. تغييرات JavaScript والأصول فقط يمكن إرسالها OTA إلى runtime متوافق. إضافة مكتبة Native أو ترقية SDK أو أي تغيير Native تتطلب Binary جديداً ورفع `expo.version` قبل النشر.
