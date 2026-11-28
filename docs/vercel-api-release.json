@@ -1,0 +1,259 @@
+{
+  "verifiedAt": "2026-11-28T20:22:23.738362+00:00",
+  "apiBaseUrl": "https://bs-store-backend-new.vercel.app/api",
+  "sourceCommit": "e4749d267f7f7dcf82afa19ab81a8da8123f67ee",
+  "channel": "production",
+  "health": [
+    {
+      "path": "/health",
+      "status": 200
+    },
+    {
+      "path": "/api/categories",
+      "status": 200
+    },
+    {
+      "path": "/api/system/status",
+      "status": 200
+    },
+    {
+      "path": "/api/auth/me",
+      "status": 401
+    }
+  ],
+  "easEnvironments": {
+    "customer": {
+      "name": "EXPO_PUBLIC_API_URL",
+      "value": "https://bs-store-backend-new.vercel.app/api",
+      "environments": [
+        "production",
+        "preview",
+        "development"
+      ],
+      "visibility": "PUBLIC"
+    },
+    "admin": {
+      "name": "EXPO_PUBLIC_API_URL",
+      "value": "https://bs-store-backend-new.vercel.app/api",
+      "environments": [
+        "production",
+        "preview",
+        "development"
+      ],
+      "visibility": "PUBLIC"
+    },
+    "courier": {
+      "name": "EXPO_PUBLIC_API_URL",
+      "value": "https://bs-store-backend-new.vercel.app/api",
+      "environments": [
+        "production",
+        "preview",
+        "development"
+      ],
+      "visibility": "PUBLIC"
+    }
+  },
+  "updates": [
+    {
+      "app": "customer",
+      "projectId": "4bddebb7-5c80-4360-b310-dbc00824cd29",
+      "runtimeVersion": "1.0.2",
+      "platform": "android",
+      "id": "01a223d0-1735-75f3-a0d8-c8a5623939a8",
+      "group": "babaf3ae-de6e-4296-ad93-a67fb9cb5efe",
+      "gitCommitHash": "e4749d267f7f7dcf82afa19ab81a8da8123f67ee",
+      "apiBaseUrl": "https://bs-store-backend-new.vercel.app/api",
+      "manifestVerified": true,
+      "sha256": "4eec85cc4944c26b15d443f75d8e077f5159ac6bf3a558de9e9ee2cb64a74330",
+      "bundleBytes": 3471699,
+      "bundleVerified": true
+    },
+    {
+      "app": "customer",
+      "projectId": "4bddebb7-5c80-4360-b310-dbc00824cd29",
+      "runtimeVersion": "1.0.2",
+      "platform": "ios",
+      "id": "01a223d0-1735-76a3-b05d-8598e2c9eeb4",
+      "group": "babaf3ae-de6e-4296-ad93-a67fb9cb5efe",
+      "gitCommitHash": "e4749d267f7f7dcf82afa19ab81a8da8123f67ee",
+      "apiBaseUrl": "https://bs-store-backend-new.vercel.app/api",
+      "manifestVerified": true,
+      "sha256": "9dae601a7cce52978faf4552cb8a09015db3bcb67f12ccd9c6c47c86446c54a0",
+      "bundleBytes": 3459715,
+      "bundleVerified": true
+    },
+    {
+      "app": "customer",
+      "projectId": "4bddebb7-5c80-4360-b310-dbc00824cd29",
+      "runtimeVersion": "1.0.1",
+      "platform": "android",
+      "id": "01a223d2-1d4e-7921-b2d5-3077ad34612d",
+      "group": "ca2c7e0a-b653-4d89-a398-97e41823eb8a",
+      "gitCommitHash": "e4749d267f7f7dcf82afa19ab81a8da8123f67ee",
+      "apiBaseUrl": "https://bs-store-backend-new.vercel.app/api",
+      "manifestVerified": true,
+      "sha256": "4eec85cc4944c26b15d443f75d8e077f5159ac6bf3a558de9e9ee2cb64a74330",
+      "bundleBytes": 3471699,
+      "bundleVerified": true
+    },
+    {
+      "app": "customer",
+      "projectId": "4bddebb7-5c80-4360-b310-dbc00824cd29",
+      "runtimeVersion": "1.0.1",
+      "platform": "ios",
+      "id": "01a223d2-1d4e-7617-be3b-3941147e77c4",
+      "group": "ca2c7e0a-b653-4d89-a398-97e41823eb8a",
+      "gitCommitHash": "e4749d267f7f7dcf82afa19ab81a8da8123f67ee",
+      "apiBaseUrl": "https://bs-store-backend-new.vercel.app/api",
+      "manifestVerified": true,
+      "sha256": "9dae601a7cce52978faf4552cb8a09015db3bcb67f12ccd9c6c47c86446c54a0",
+      "bundleBytes": 3459715,
+      "bundleVerified": true
+    },
+    {
+      "app": "customer",
+      "projectId": "4bddebb7-5c80-4360-b310-dbc00824cd29",
+      "runtimeVersion": "1.0.0",
+      "platform": "android",
+      "id": "01a223d2-765f-7f51-a9db-d98eafd4e06f",
+      "group": "e147031b-1660-4209-806b-f59f91d3d960",
+      "gitCommitHash": "e4749d267f7f7dcf82afa19ab81a8da8123f67ee",
+      "apiBaseUrl": "https://bs-store-backend-new.vercel.app/api",
+      "manifestVerified": true,
+      "sha256": "4eec85cc4944c26b15d443f75d8e077f5159ac6bf3a558de9e9ee2cb64a74330",
+      "bundleBytes": 3471699,
+      "bundleVerified": true
+    },
+    {
+      "app": "customer",
+      "projectId": "4bddebb7-5c80-4360-b310-dbc00824cd29",
+      "runtimeVersion": "1.0.0",
+      "platform": "ios",
+      "id": "01a223d2-765f-7673-89db-78ad40174383",
+      "group": "e147031b-1660-4209-806b-f59f91d3d960",
+      "gitCommitHash": "e4749d267f7f7dcf82afa19ab81a8da8123f67ee",
+      "apiBaseUrl": "https://bs-store-backend-new.vercel.app/api",
+      "manifestVerified": true,
+      "sha256": "9dae601a7cce52978faf4552cb8a09015db3bcb67f12ccd9c6c47c86446c54a0",
+      "bundleBytes": 3459715,
+      "bundleVerified": true
+    },
+    {
+      "app": "admin",
+      "projectId": "9e0835f4-81c4-4338-8455-f5a73b529082",
+      "runtimeVersion": "1.0.1",
+      "platform": "android",
+      "id": "01a223d0-d5ad-71fe-bf53-879fa00e166c",
+      "group": "1035f6f0-aaab-4275-b472-740d7bdb573a",
+      "gitCommitHash": "e4749d267f7f7dcf82afa19ab81a8da8123f67ee",
+      "apiBaseUrl": "https://bs-store-backend-new.vercel.app/api",
+      "manifestVerified": true,
+      "sha256": "255dd472442b68419001cc3e134f212c9ddcff8bd877a841d58edffb1326552f",
+      "bundleBytes": 3415356,
+      "bundleVerified": true
+    },
+    {
+      "app": "admin",
+      "projectId": "9e0835f4-81c4-4338-8455-f5a73b529082",
+      "runtimeVersion": "1.0.1",
+      "platform": "ios",
+      "id": "01a223d0-d5ad-7b4f-9243-8ad640b18022",
+      "group": "1035f6f0-aaab-4275-b472-740d7bdb573a",
+      "gitCommitHash": "e4749d267f7f7dcf82afa19ab81a8da8123f67ee",
+      "apiBaseUrl": "https://bs-store-backend-new.vercel.app/api",
+      "manifestVerified": true,
+      "sha256": "ab7aa68be5d102ff43ffeff00dda04d9cf45e9a66d3faae1b5db488616aca73a",
+      "bundleBytes": 3404409,
+      "bundleVerified": true
+    },
+    {
+      "app": "admin",
+      "projectId": "9e0835f4-81c4-4338-8455-f5a73b529082",
+      "runtimeVersion": "1.0.0",
+      "platform": "android",
+      "id": "01a223d2-476e-7ea3-8d23-ac1a7f379583",
+      "group": "ee0db28c-7b2f-469b-9145-5f7aaa8c33e1",
+      "gitCommitHash": "e4749d267f7f7dcf82afa19ab81a8da8123f67ee",
+      "apiBaseUrl": "https://bs-store-backend-new.vercel.app/api",
+      "manifestVerified": true,
+      "sha256": "255dd472442b68419001cc3e134f212c9ddcff8bd877a841d58edffb1326552f",
+      "bundleBytes": 3415356,
+      "bundleVerified": true
+    },
+    {
+      "app": "admin",
+      "projectId": "9e0835f4-81c4-4338-8455-f5a73b529082",
+      "runtimeVersion": "1.0.0",
+      "platform": "ios",
+      "id": "01a223d2-476e-7ddf-9911-9159b10738e2",
+      "group": "ee0db28c-7b2f-469b-9145-5f7aaa8c33e1",
+      "gitCommitHash": "e4749d267f7f7dcf82afa19ab81a8da8123f67ee",
+      "apiBaseUrl": "https://bs-store-backend-new.vercel.app/api",
+      "manifestVerified": true,
+      "sha256": "ab7aa68be5d102ff43ffeff00dda04d9cf45e9a66d3faae1b5db488616aca73a",
+      "bundleBytes": 3404409,
+      "bundleVerified": true
+    },
+    {
+      "app": "courier",
+      "projectId": "ed8a7e42-be89-4bb1-8ee7-a99608dcda2c",
+      "runtimeVersion": "1.0.2",
+      "platform": "android",
+      "id": "01a223d1-b0d8-719e-8f3d-b29cf888e590",
+      "group": "ab98260c-ca45-4190-9ce0-e9dd588ed0e7",
+      "gitCommitHash": "e4749d267f7f7dcf82afa19ab81a8da8123f67ee",
+      "apiBaseUrl": "https://bs-store-backend-new.vercel.app/api",
+      "manifestVerified": true,
+      "sha256": "ffdadd598e7b357e93e36c00fb60c43c424046e937413ca6042a1891c4b8c547",
+      "bundleBytes": 2850734,
+      "bundleVerified": true
+    },
+    {
+      "app": "courier",
+      "projectId": "ed8a7e42-be89-4bb1-8ee7-a99608dcda2c",
+      "runtimeVersion": "1.0.2",
+      "platform": "ios",
+      "id": "01a223d1-b0d8-7ee6-b79d-ea4f8b0b7765",
+      "group": "ab98260c-ca45-4190-9ce0-e9dd588ed0e7",
+      "gitCommitHash": "e4749d267f7f7dcf82afa19ab81a8da8123f67ee",
+      "apiBaseUrl": "https://bs-store-backend-new.vercel.app/api",
+      "manifestVerified": true,
+      "sha256": "9bebc7c9207fb5f7613e24e109ae5d59ba851baef131fa9fd8a3c4c80f1a6d77",
+      "bundleBytes": 2840386,
+      "bundleVerified": true
+    }
+  ],
+  "validation": [
+    "Three app TypeScript checks",
+    "Production Expo exports for Android/iOS/web",
+    "Session recovery and migrated API requests for all three apps",
+    "Admin persistent image cache integration",
+    "Receipt HTTP upload/display/authorization/compression against an isolated test server",
+    "OTA runtime compatibility and native-build protection",
+    "Production config resolves Vercel and rejects retired tunnel",
+    "Mobile environments contain only public configuration",
+    "All 12 served Expo manifests and 6 distinct delivered native bundles verified"
+  ],
+  "productionImageProbe": {
+    "path": "/api/images/products/not-a-valid-key.jpg",
+    "expectedStatus": 404,
+    "observedStatus": 500,
+    "platformInvocationError": false,
+    "responseCode": "INTERNAL_SERVER_ERROR",
+    "status": "Needs Vercel runtime exception logs; production image uploads and private receipt delivery are not verified."
+  },
+  "compatibility": {
+    "customer": [
+      "1.0.2",
+      "1.0.1",
+      "1.0.0"
+    ],
+    "admin": [
+      "1.0.1",
+      "1.0.0"
+    ],
+    "courier": [
+      "1.0.2"
+    ]
+  }
+}
