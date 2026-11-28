@@ -12,6 +12,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging.Abstractions;
 
 static class AccountAndCatalogueChecks
@@ -46,7 +47,8 @@ static class AccountAndCatalogueChecks
 
         var client = new TestR2Client();
         var settings = new R2Settings(new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string,string?> { ["STORAGE_PROVIDER"]="r2", ["R2_BUCKET_NAME"]="test" }).Build());
-        var cleanup = new CatalogueImageCleanup(db, settings, new R2ObjectStore(client, settings), NullLogger<CatalogueImageCleanup>.Instance);
+        using var storageServices = new ServiceCollection().AddSingleton(new R2ObjectStore(client, settings)).BuildServiceProvider();
+        var cleanup = new CatalogueImageCleanup(db, settings, storageServices, NullLogger<CatalogueImageCleanup>.Instance);
         var sharedKey = $"catalogue/products/{Guid.NewGuid():N}.jpg";
         var orphanKey = $"catalogue/stores/{Guid.NewGuid():N}.jpg";
         var sharedUrl = "https://api.test/api/images/" + sharedKey[10..];

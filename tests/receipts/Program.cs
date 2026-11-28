@@ -38,6 +38,7 @@ builder.Services.AddScoped<IStorageService, HybridStorageService>();
 builder.Services.AddSingleton<Amazon.S3.IAmazonS3>(objectClient);
 builder.Services.AddSingleton<R2ObjectStore>();
 builder.Services.AddSingleton<R2Settings>();
+builder.Services.AddSingleton<ServerFailures>();
 builder.Services.AddScoped<CatalogueStorageService>();
 builder.Services.AddScoped<CatalogueImageCleanup>();
 builder.Services.AddHttpClient();
@@ -50,6 +51,7 @@ builder.Services.AddOutputCache(options => options.AddPolicy("public-images", po
 builder.Services.AddRateLimiter(options => options.AddPolicy("public-assets", context =>
     System.Threading.RateLimiting.RateLimitPartition.GetNoLimiter("test")));
 var app = builder.Build();
+await ServerFailureChecks.RunAsync();
 await AccountAndCatalogueChecks.RunAsync();
 await AccountDeletionChecks.RunAsync();
 await AuthSecurityChecks.RunAsync();

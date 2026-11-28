@@ -1,0 +1,106 @@
+{
+  "checkedAt": "2026-11-28",
+  "target": "Workspace-configured source database; Vercel runtime environment not inspected",
+  "mode": "Read-only schema and privilege checks; no business records queried or modified",
+  "report": {
+    "database": {
+      "connected": true,
+      "readOnly": false,
+      "pendingMigrations": [],
+      "permissions": [
+        {
+          "table": "AppSettings",
+          "insert": true,
+          "update": true,
+          "delete": true
+        },
+        {
+          "table": "Customers",
+          "insert": true,
+          "update": true,
+          "delete": true
+        },
+        {
+          "table": "Drivers",
+          "insert": true,
+          "update": true,
+          "delete": true
+        },
+        {
+          "table": "Notifications",
+          "insert": true,
+          "update": true,
+          "delete": true
+        },
+        {
+          "table": "OrderItems",
+          "insert": true,
+          "update": true,
+          "delete": true
+        },
+        {
+          "table": "Orders",
+          "insert": true,
+          "update": true,
+          "delete": true
+        },
+        {
+          "table": "Products",
+          "insert": true,
+          "update": true,
+          "delete": true
+        },
+        {
+          "table": "PushDeliveryJobs",
+          "insert": true,
+          "update": true,
+          "delete": true
+        },
+        {
+          "table": "Stores",
+          "insert": true,
+          "update": true,
+          "delete": true
+        },
+        {
+          "table": "SubOrders",
+          "insert": true,
+          "update": true,
+          "delete": true
+        },
+        {
+          "table": "WalletTopUps",
+          "insert": true,
+          "update": true,
+          "delete": true
+        },
+        {
+          "table": "WalletTransactions",
+          "insert": true,
+          "update": true,
+          "delete": true
+        }
+      ]
+    },
+    "storage": {
+      "configured": true,
+      "provider": "r2",
+      "credentialNetworkCheck": false
+    },
+    "recentFailures": [],
+    "failureRetention": "Last 50 failures in this running container only; not shared between instances."
+  },
+  "productionStatus": "Vercel write/receipt operations require post-deployment verification",
+  "backendCommit": "923512c",
+  "validation": {
+    "dispatchAndPostgresChecks": 95,
+    "otpChecks": 74,
+    "hostingRoleChecks": [
+      "api",
+      "worker"
+    ],
+    "envExportChecks": 6,
+    "receiptFlow": "passed; isolated HTTP receipt upload/review, storage failures, admin CRUD without R2 and safe error logging"
+  },
+  "cloudDeploymentVerified": false
+}

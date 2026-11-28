@@ -19,6 +19,7 @@ if (args.Contains("--wallet-production-backup")) { await WalletDeploymentChecks.
 if (args.Contains("--wallet-production-status")) { await WalletDeploymentChecks.StatusAsync(); return; }
 if (args.Contains("--options-production-status")) { await OptionsDeploymentChecks.RunAsync(); return; }
 if (args.Contains("--probe-production-db")) { await ProductionLatency.RunAsync(); return; }
+if (args.Contains("--hosting-production-status")) { await DeploymentDiagnostics.RunAsync(); return; }
 
 // Fixed loopback database created by run.sh. No production configuration or credentials are loaded.
 const string connection = "Host=127.0.0.1;Port=55432;Database=bsstore_dispatch_test;Username=postgres;Maximum Pool Size=25";
@@ -34,6 +35,7 @@ builder.Services.AddSingleton(sp => new BSStore.Infrastructure.Services.R2Settin
 builder.Services.AddSingleton<Amazon.S3.IAmazonS3>(new Amazon.S3.AmazonS3Client(new Amazon.Runtime.AnonymousAWSCredentials(), new Amazon.S3.AmazonS3Config { ServiceURL = "http://127.0.0.1:1", ForcePathStyle = true }));
 builder.Services.AddSingleton<BSStore.Infrastructure.Services.R2ObjectStore>();
 builder.Services.AddScoped<PushNotificationService>();
+builder.Services.AddSingleton<ServerFailures>();
 if (args.Contains("--wallet")) builder.Services.AddSingleton<BSStore.Application.Common.Interfaces.IStorageService, WalletTestStorage>();
 builder.Services.AddScoped<DriverAssignmentService>();
 builder.Services.AddControllers().AddApplicationPart(typeof(CheckoutController).Assembly);
@@ -123,6 +125,24 @@ HttpRequestMessage Request(HttpMethod method, string path, Guid user, string rol
 {
     var request = new HttpRequestMessage(method, path); request.Headers.Add("X-Test-User", user.ToString());
     request.Headers.Add("X-Test-Role", role); if (body != null) request.Content = JsonContent.Create(body); return request;
+}
+using (var response = await http.GetAsync("/api/admin/diagnostics"))
+    Check(response.StatusCode == HttpStatusCode.Unauthorized, "deployment diagnostics require authentication");
+using (var request = Request(HttpMethod.Get, "/api/admin/diagnostics", customer.UserId, "Customer"))
+using (var response = await http.SendAsync(request))
+    Check(response.StatusCode == HttpStatusCode.Forbidden, "customers cannot read deployment diagnostics");
+using (var request = Request(HttpMethod.Get, "/api/admin/diagnostics", closestNear.UserId, "Admin"))
+using (var response = await http.SendAsync(request))
+{
+    response.EnsureSuccessStatusCode();
+    using var report = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+    var database = report.RootElement.GetProperty("data").GetProperty("database");
+    Check(database.GetProperty("connected").GetBoolean() && !database.GetProperty("readOnly").GetBoolean()
+        && database.GetProperty("pendingMigrations").GetArrayLength() == 0,
+        "admin diagnostics read the real PostgreSQL schema and read-only setting");
+    Check(database.GetProperty("permissions").EnumerateArray().All(row => row.GetProperty("insert").GetBoolean()
+        && row.GetProperty("update").GetBoolean() && row.GetProperty("delete").GetBoolean()),
+        "admin diagnostics report real table write privileges without writing rows");
 }
 using (var scope = app.Services.CreateScope())
     await scope.ServiceProvider.GetRequiredService<AppDbContext>().Drivers.Where(d => d.Id == closestNear.Id)

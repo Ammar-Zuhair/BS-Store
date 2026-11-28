@@ -66,7 +66,8 @@ static class AuthSecurityChecks
         });
         await using var app = builder.Build();
         app.UseForwardedHeaders();
-        app.UseMiddleware<ExceptionHandlingMiddleware>();
+        // The real error middleware keeps a bounded, protected diagnostic copy.
+        app.UseMiddleware<ExceptionHandlingMiddleware>(new ServerFailures());
         app.UseRouting();
         app.UseRateLimiter();
         app.MapControllers();
